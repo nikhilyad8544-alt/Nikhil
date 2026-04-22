@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Nikhil — Freelance Video Editor</title>
+<style>
+@import url('data:text/css,');
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#0a0a0a;--surface:#111;--surface2:#181818;--border:#252525;--gold:#d4a853;--gold2:#e8c17a;--white:#f5f3ef;--gray:#666;--lightgray:#2a2a2a;--text:#e0ddd8}
+html{scroll-behavior:smooth}
+body{font-family:Georgia,serif;background:var(--bg);color:var(--text);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+::-webkit-scrollbar{width:3px}::-webkit-scrollbar-track{background:var(--bg)}::-webkit-scrollbar-thumb{background:var(--gold)}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;justify-content:space-between;align-items:center;padding:16px 5%;background:rgba(10,10,10,.95);border-bottom:1px solid var(--border)}
+.logo{font-family:Georgia,serif;font-size:1.3rem;color:var(--white);font-weight:normal;letter-spacing:1px}.logo b{color:var(--gold)}
+.nl{display:flex;gap:24px;list-style:none;align-items:center}
+.nl a{text-decoration:none;color:var(--gray);font-size:.78rem;font-weight:bold;letter-spacing:1.5px;transition:color .2s;text-transform:uppercase;font-family:Arial,sans-serif}
+.nl a:hover{color:var(--gold)}
+.nl .nh{background:var(--gold);color:#000!important;padding:7px 18px}
+.hb{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:4px}
+.hb span{width:20px;height:1.5px;background:var(--white);display:block}
+@media(max-width:680px){.nl{display:none;position:fixed;top:58px;left:0;right:0;background:var(--surface);flex-direction:column;gap:0;border-bottom:1px solid var(--border)}.nl.open{display:flex}.nl li{width:100%}.nl a{display:block;padding:15px 5%;border-bottom:1px solid var(--border)}.hb{display:flex}}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:120px 5% 80px;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:0;right:0;width:50%;height:100%;background:radial-gradient(ellipse at 80% 50%,rgba(212,168,83,.06) 0%,transparent 70%);pointer-events:none}
+.hero-line{position:absolute;top:0;left:45%;width:1px;height:100%;background:linear-gradient(to bottom,transparent,var(--border) 20%,var(--border) 80%,transparent);opacity:.4}
+.eb{display:inline-flex;align-items:center;gap:12px;font-size:.68rem;letter-spacing:3px;text-transform:uppercase;color:var(--gold);font-weight:bold;margin-bottom:30px;opacity:0;animation:fadeUp .6s .1s forwards;font-family:Arial,sans-serif}
+.eb::before{content:'';width:28px;height:1px;background:var(--gold)}
+.hero h1{font-family:Georgia,serif;font-size:clamp(2.8rem,8.5vw,6.5rem);line-height:1.0;letter-spacing:-2px;color:var(--white);margin-bottom:8px;opacity:0;animation:fadeUp .7s .25s forwards;font-weight:normal}
+.hero h1 i{color:var(--gold)}
+.hero-sub{font-size:clamp(.9rem,2vw,1rem);color:var(--gray);max-width:420px;margin:20px 0 36px;line-height:1.9;opacity:0;animation:fadeUp .7s .4s forwards;font-family:Arial,sans-serif;font-weight:normal}
+.hero-sub b{color:var(--text)}
+.hctas{display:flex;gap:12px;flex-wrap:wrap;opacity:0;animation:fadeUp .7s .55s forwards}
+.bg{background:var(--gold);color:#000;padding:13px 30px;text-decoration:none;font-size:.78rem;font-weight:bold;transition:background .2s,transform .2s;letter-spacing:1.5px;text-transform:uppercase;display:inline-block;font-family:Arial,sans-serif}
+.bg:hover{background:var(--gold2);transform:translateY(-2px)}
+.bgh{border:1px solid #333;color:var(--text);padding:13px 30px;text-decoration:none;font-size:.78rem;transition:border-color .2s,transform .2s,color .2s;letter-spacing:1.5px;text-transform:uppercase;display:inline-block;font-family:Arial,sans-serif}
+.bgh:hover{border-color:var(--gold);color:var(--gold);transform:translateY(-2px)}
+.hstats{display:flex;gap:44px;flex-wrap:wrap;margin-top:56px;padding-top:32px;border-top:1px solid var(--border);opacity:0;animation:fadeUp .7s .7s forwards}
+.sn{font-family:Georgia,serif;font-size:2.2rem;color:var(--gold);line-height:1}
+.sl{font-size:.65rem;color:var(--gray);margin-top:5px;letter-spacing:1.5px;text-transform:uppercase;font-family:Arial,sans-serif}
+
+/* MARQUEE */
+.mq{background:var(--gold);padding:10px 0;overflow:hidden;white-space:nowrap}
+.mqi{display:inline-flex;gap:32px;animation:mq 22s linear infinite}
+.mqi span{font-size:.68rem;font-weight:bold;letter-spacing:3px;text-transform:uppercase;color:#000;font-family:Arial,sans-serif}
+.mqi .d{color:rgba(0,0,0,.25)}
+@keyframes mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* SECTIONS */
+section{padding:88px 5%}
+.st{font-size:.65rem;letter-spacing:3px;text-transform:uppercase;color:var(--gold);font-weight:bold;margin-bottom:12px;display:flex;align-items:center;gap:10px;font-family:Arial,sans-serif}
+.st::after{content:'';flex:1;max-width:32px;height:1px;background:var(--gold)}
+.sh{font-family:Georgia,serif;font-size:clamp(1.8rem,4vw,2.8rem);letter-spacing:-1px;color:var(--white);line-height:1.1;margin-bottom:10px;font-weight:normal}
+.sd{color:var(--gray);font-size:.88rem;max-width:460px;line-height:1.9;margin-bottom:46px;font-family:Arial,sans-serif}
+
+/* SERVICES */
+.sv{background:var(--surface)}
+.svg{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1px;background:var(--border);border:1px solid var(--border);margin-top:46px}
+.sc{background:var(--surface);padding:32px 26px;position:relative;overflow:hidden;transition:background .25s}
+.sc::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .3s}
+.sc:hover{background:var(--surface2)}.sc:hover::after{transform:scaleX(1)}
+.scn{font-family:Georgia,serif;font-size:2rem;color:var(--border);position:absolute;top:16px;right:20px;line-height:1}
+.sci{font-size:1.4rem;display:block;margin-bottom:16px}
+.sc h3{font-family:Georgia,serif;font-size:1.05rem;margin-bottom:6px;color:var(--white);font-weight:normal}
+.sc p{font-size:.8rem;color:var(--gray);line-height:1.7;font-family:Arial,sans-serif}
+.scp{display:inline-block;margin-top:14px;font-size:.68rem;font-weight:bold;letter-spacing:1.5px;color:var(--gold);border:1px solid rgba(212,168,83,.3);padding:4px 10px;font-family:Arial,sans-serif}
+
+/* PORTFOLIO */
+.pg{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:2px;margin-top:46px}
+.pc{position:relative;overflow:hidden;aspect-ratio:16/10;cursor:pointer}
+.pb{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:2.5rem;transition:transform .5s}
+.pc:hover .pb{transform:scale(1.06)}
+.b1{background:linear-gradient(135deg,#0f0c29,#302b63)}.b2{background:linear-gradient(135deg,#1a0533,#4a1a6b)}.b3{background:linear-gradient(135deg,#0d1b2a,#1b4332)}.b4{background:linear-gradient(135deg,#3d0000,#0c0032)}
+.po{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.9) 0%,transparent 55%);opacity:0;transition:opacity .3s;display:flex;align-items:flex-end;padding:18px}
+.pc:hover .po{opacity:1}
+.po h4{font-family:Georgia,serif;font-size:1rem;color:var(--white);font-weight:normal}.po p{font-size:.73rem;color:rgba(255,255,255,.5);margin-top:2px;font-family:Arial,sans-serif}
+.ptag{position:absolute;top:12px;left:12px;font-size:.6rem;letter-spacing:2px;text-transform:uppercase;background:var(--gold);color:#000;padding:3px 9px;font-weight:bold;font-family:Arial,sans-serif}
+
+/* PROCESS */
+.proc{background:var(--surface)}
+.prgr{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:0;margin-top:46px;position:relative}
+.prgr::before{content:'';position:absolute;top:22px;left:0;right:0;height:1px;background:var(--border)}
+.prst{padding:0 24px 24px 0}
+.prd{width:44px;height:44px;border:1px solid var(--border);border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--bg);margin-bottom:20px;position:relative;z-index:1;font-family:Georgia,serif;font-size:.9rem;color:var(--gold)}
+.prst h4{font-family:Georgia,serif;font-size:.98rem;color:var(--white);margin-bottom:6px;font-weight:normal}
+.prst p{font-size:.78rem;color:var(--gray);line-height:1.7;font-family:Arial,sans-serif}
+
+/* TESTIMONIALS */
+.tg{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1px;background:var(--border);border:1px solid var(--border);margin-top:46px}
+.tc{background:var(--surface);padding:28px}
+.ts{color:var(--gold);font-size:.8rem;letter-spacing:3px;margin-bottom:10px}.tt{font-size:.86rem;color:var(--gray);line-height:1.8;font-style:italic;margin-bottom:18px;font-family:Arial,sans-serif}
+.ta{display:flex;align-items:center;gap:11px}
+.tav{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:bold;color:#000;flex-shrink:0;font-family:Arial,sans-serif}
+.av1{background:#d4a853}.av2{background:#a07840}.av3{background:#c49a3c}
+.tn{font-size:.84rem;font-weight:bold;color:var(--white);font-family:Arial,sans-serif}.tr{font-size:.72rem;color:var(--gray);margin-top:2px;font-family:Arial,sans-serif}
+
+/* CONTACT */
+.ct{background:var(--surface)}
+.cw{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:start}
+@media(max-width:780px){.cw{grid-template-columns:1fr;gap:36px}}
+.cl h2{font-family:Georgia,serif;font-size:clamp(1.9rem,4vw,2.7rem);color:var(--white);line-height:1.1;letter-spacing:-1px;margin-bottom:16px;font-weight:normal}
+.cl p{color:var(--gray);font-size:.86rem;line-height:1.9;margin-bottom:28px;font-family:Arial,sans-serif}
+.ci{display:flex;gap:12px;align-items:flex-start;margin-bottom:16px}
+.ck{width:34px;height:34px;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:.85rem;flex-shrink:0}
+.ci p{font-size:.78rem;color:var(--gray);line-height:1.5;font-family:Arial,sans-serif}.ci b{color:var(--text);display:block;font-size:.8rem;margin-bottom:2px}
+.cf{display:flex;flex-direction:column;gap:14px}
+.fg{display:flex;flex-direction:column;gap:5px}
+label{font-size:.65rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--gray);font-weight:bold;font-family:Arial,sans-serif}
+input,textarea,select{background:var(--surface2);border:1px solid var(--border);color:var(--text);padding:11px 14px;font-family:Arial,sans-serif;font-size:.86rem;outline:none;transition:border-color .2s;width:100%;border-radius:0}
+input:focus,textarea:focus,select:focus{border-color:var(--gold)}
+textarea{min-height:110px;resize:vertical}select option{background:var(--surface2)}
+.fr{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:460px){.fr{grid-template-columns:1fr}}
+.fs{background:var(--gold);color:#000;border:none;padding:13px 26px;font-family:Arial,sans-serif;font-size:.78rem;font-weight:bold;letter-spacing:2px;text-transform:uppercase;cursor:pointer;transition:background .2s,transform .2s;width:100%;margin-top:2px}
+.fs:hover{background:var(--gold2);transform:translateY(-2px)}
+
+/* FOOTER */
+footer{background:var(--bg);border-top:1px solid var(--border);padding:24px 5%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+footer p{font-size:.73rem;color:var(--gray);font-family:Arial,sans-serif}
+.adbtn{font-size:.65rem;letter-spacing:2px;text-transform:uppercase;color:#444;background:none;border:1px solid #2a2a2a;padding:6px 14px;cursor:pointer;transition:all .2s;font-family:Arial,sans-serif}
+.adbtn:hover{border-color:var(--gold);color:var(--gold)}
+
+/* MODALS */
+.ov{position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,.95);display:none;align-items:center;justify-content:center;padding:16px;overflow-y:auto}
+.ov.open{display:flex}
+
+/* PW BOX */
+.pwb{background:var(--surface);border:1px solid var(--border);padding:40px 34px;max-width:360px;width:100%;animation:fadeUp .3s forwards}
+.pwb h3{font-family:Georgia,serif;font-size:1.4rem;color:var(--white);margin-bottom:5px;font-weight:normal}
+.pwb p{font-size:.8rem;color:var(--gray);margin-bottom:22px;font-family:Arial,sans-serif}
+.pwr{position:relative}.pwr input{padding-right:44px}
+.pwe{position:absolute;right:12px;top:50%;transform:translateY(-50%);background:none;border:none;color:var(--gray);cursor:pointer;font-size:.9rem}
+.pwerr{color:#e05454;font-size:.75rem;margin-top:6px;display:none;font-family:Arial,sans-serif}
+.pwgo{width:100%;margin-top:14px;padding:12px;background:var(--gold);color:#000;border:none;font-family:Arial,sans-serif;font-size:.78rem;font-weight:bold;letter-spacing:2px;text-transform:uppercase;cursor:pointer;transition:background .2s}
+.pwgo:hover{background:var(--gold2)}
+.pwcan{display:block;text-align:center;margin-top:12px;font-size:.76rem;color:var(--gray);cursor:pointer;font-family:Arial,sans-serif}
+.pwcan:hover{color:var(--white)}
+
+/* ADMIN BOX */
+.ab{background:var(--surface);border:1px solid var(--border);width:100%;max-width:860px;max-height:92vh;overflow-y:auto;animation:fadeUp .3s forwards}
+.ah{display:flex;justify-content:space-between;align-items:center;padding:20px 24px;border-bottom:1px solid var(--border);position:sticky;top:0;background:var(--surface);z-index:1;flex-wrap:wrap;gap:8px}
+.ah h3{font-family:Georgia,serif;font-size:1.2rem;color:var(--white);font-weight:normal}
+.ah small{font-size:.7rem;color:var(--gray);display:block;margin-top:2px;font-family:Arial,sans-serif}
+.acl{background:none;border:1px solid var(--border);color:var(--gray);width:28px;height:28px;cursor:pointer;font-size:.85rem;transition:all .2s}
+.acl:hover{border-color:var(--gold);color:var(--gold)}
+
+/* ADMIN TABS */
+.atabs{display:flex;border-bottom:1px solid var(--border)}
+.atab{flex:1;padding:12px;background:none;border:none;color:var(--gray);font-family:Arial,sans-serif;font-size:.72rem;font-weight:bold;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;transition:all .2s;border-bottom:2px solid transparent}
+.atab.active{color:var(--gold);border-bottom-color:var(--gold)}
+.atab:hover{color:var(--white)}
+
+/* ADMIN STATS */
+.asts{display:flex;border-bottom:1px solid var(--border)}
+.ast{flex:1;padding:14px 20px;border-right:1px solid var(--border)}
+.ast:last-child{border-right:none}
+.astn{font-family:Georgia,serif;font-size:1.6rem;color:var(--gold);line-height:1}
+.astl{font-size:.63rem;color:var(--gray);letter-spacing:1px;text-transform:uppercase;margin-top:2px;font-family:Arial,sans-serif}
+
+/* MSGS */
+.abody{padding:16px 22px}
+.abody h4{font-size:.65rem;letter-spacing:2px;text-transform:uppercase;color:var(--gray);margin-bottom:12px;font-family:Arial,sans-serif}
+.empty{text-align:center;padding:44px 16px;color:var(--gray);font-family:Arial,sans-serif;font-size:.86rem}
+.empty span{display:block;font-size:1.8rem;margin-bottom:8px}
+.mc{border:1px solid var(--border);margin-bottom:8px;transition:border-color .25s}
+.mc:hover{border-color:rgba(212,168,83,.35)}
+.mh{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;background:var(--surface2);cursor:pointer;flex-wrap:wrap;gap:6px}
+.mn{font-weight:bold;font-size:.86rem;color:var(--white);font-family:Arial,sans-serif}
+.mbadge{font-size:.6rem;font-weight:bold;letter-spacing:1px;text-transform:uppercase;background:rgba(212,168,83,.12);color:var(--gold);border:1px solid rgba(212,168,83,.3);padding:2px 8px;font-family:Arial,sans-serif}
+.mt{font-size:.68rem;color:var(--gray);font-family:Arial,sans-serif}
+.mb{padding:13px 14px;display:none;border-top:1px solid var(--border)}
+.mb.open{display:block}
+.mr{display:flex;gap:8px;margin-bottom:7px;font-size:.8rem;align-items:flex-start}
+.mr strong{color:var(--gray);font-size:.65rem;text-transform:uppercase;letter-spacing:.5px;min-width:64px;padding-top:2px;flex-shrink:0;font-family:Arial,sans-serif}
+.mr span{color:var(--text);flex:1;line-height:1.6;font-family:Arial,sans-serif}
+.macts{display:flex;gap:7px;margin-top:10px;flex-wrap:wrap}
+.brep{background:none;border:1px solid rgba(212,168,83,.4);color:var(--gold);padding:5px 12px;font-size:.65rem;font-family:Arial,sans-serif;cursor:pointer;transition:all .2s;letter-spacing:1px;text-transform:uppercase;text-decoration:none;display:inline-block}
+.brep:hover{background:rgba(212,168,83,.1)}
+.bdel{background:none;border:1px solid #2d2d2d;color:#555;padding:5px 12px;font-size:.65rem;font-family:Arial,sans-serif;cursor:pointer;transition:all .2s;letter-spacing:1px;text-transform:uppercase}
+.bdel:hover{border-color:#e05454;color:#e05454}
+
+/* CHANGE PASSWORD SECTION */
+.cpsec{padding:16px 22px;border-top:1px solid var(--border)}
+.cpsec h4{font-size:.65rem;letter-spacing:2px;text-transform:uppercase;color:var(--gray);margin-bottom:14px;font-family:Arial,sans-serif}
+.cpform{display:flex;flex-direction:column;gap:12px;max-width:400px}
+.cpbtn{background:var(--gold);color:#000;border:none;padding:11px 20px;font-family:Arial,sans-serif;font-size:.75rem;font-weight:bold;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;transition:background .2s;margin-top:2px}
+.cpbtn:hover{background:var(--gold2)}
+.cpsuc{color:#4caf50;font-size:.76rem;display:none;margin-top:6px;font-family:Arial,sans-serif}
+.cperr2{color:#e05454;font-size:.76rem;display:none;margin-top:6px;font-family:Arial,sans-serif}
+
+/* NOTIF */
+.nb{position:fixed;bottom:26px;right:26px;z-index:150;background:var(--gold);color:#000;border-radius:50%;width:20px;height:20px;display:none;align-items:center;justify-content:center;font-size:.6rem;font-weight:bold;font-family:Arial,sans-serif}
+.nb.show{display:flex}
+
+/* TOAST */
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);z-index:1500;background:var(--surface);border:1px solid var(--gold);padding:11px 20px;color:var(--text);font-size:.8rem;display:none;max-width:90vw;text-align:center;font-family:Arial,sans-serif}
+.toast.show{display:block}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">Nikhil<b>.</b></div>
+  <button class="hb" onclick="tNav()"><span></span><span></span><span></span></button>
+  <ul class="nl" id="nl">
+    <li><a href="#services" onclick="cNav()">Services</a></li>
+    <li><a href="#portfolio" onclick="cNav()">Portfolio</a></li>
+    <li><a href="#process" onclick="cNav()">Process</a></li>
+    <li><a href="#contact" class="nh" onclick="cNav()">Hire Me</a></li>
+  </ul>
+</nav>
+
+<section class="hero" id="home">
+  <div class="hero-line"></div>
+  <div class="eb">Available for Work &#8212; Freelance Video Editor</div>
+  <h1>Crafting<br/><i>Stories</i><br/>Frame by Frame.</h1>
+  <p class="hero-sub">Main <b>Nikhil</b> hoon &#8212; ek passionate video editor jo aapki raw footage ko cinematic, emotional aur impactful content mein transform karta hai.</p>
+  <div class="hctas">
+    <a href="#portfolio" class="bg">View My Work</a>
+    <a href="#contact" class="bgh">Start a Project &rarr;</a>
+  </div>
+  <div class="hstats">
+    <div><div class="sn">80+</div><div class="sl">Projects Done</div></div>
+    <div><div class="sn">3+</div><div class="sl">Years Exp.</div></div>
+    <div><div class="sn">50+</div><div class="sl">Happy Clients</div></div>
+    <div><div class="sn">48h</div><div class="sl">Turnaround</div></div>
+  </div>
+</section>
+
+<div class="mq" aria-hidden="true">
+  <div class="mqi">
+    <span>VIDEO EDITING</span><span class="d">&#10022;</span><span>COLOR GRADING</span><span class="d">&#10022;</span><span>REELS &amp; SHORTS</span><span class="d">&#10022;</span><span>MOTION GRAPHICS</span><span class="d">&#10022;</span><span>WEDDING FILMS</span><span class="d">&#10022;</span><span>YOUTUBE CONTENT</span><span class="d">&#10022;</span><span>BRAND VIDEOS</span><span class="d">&#10022;</span>
+    <span>VIDEO EDITING</span><span class="d">&#10022;</span><span>COLOR GRADING</span><span class="d">&#10022;</span><span>REELS &amp; SHORTS</span><span class="d">&#10022;</span><span>MOTION GRAPHICS</span><span class="d">&#10022;</span><span>WEDDING FILMS</span><span class="d">&#10022;</span><span>YOUTUBE CONTENT</span><span class="d">&#10022;</span><span>BRAND VIDEOS</span><span class="d">&#10022;</span>
+  </div>
+</div>
+
+<section class="sv" id="services">
+  <div class="st">Services</div>
+  <h2 class="sh">Kya Offer Karta Hoon</h2>
+  <p class="sd">Professional editing for every type of content &#8212; reels se leke cinematic films tak.</p>
+  <div class="svg">
+    <div class="sc"><div class="scn">01</div><span class="sci">&#127916;</span><h3>Reels &amp; Short Videos</h3><p>Instagram, YouTube Shorts ke liye trending content jo scroll rokta hai.</p><span class="scp">FROM &#8377;199 / VIDEO</span></div>
+    <div class="sc"><div class="scn">02</div><span class="sci">&#127909;</span><h3>YouTube Long-form</h3><p>Vlogs, tutorials, podcast edits &#8212; clean cuts aur engaging pacing ke saath.</p><span class="scp">FROM &#8377;499 / VIDEO</span></div>
+    <div class="sc"><div class="scn">03</div><span class="sci">&#127970;</span><h3>Brand &amp; Corporate</h3><p>Product reveals, company promos jo aapki brand ko premium dikhate hain.</p><span class="scp">FROM &#8377;999 / VIDEO</span></div>
+    <div class="sc"><div class="scn">04</div><span class="sci">&#128146;</span><h3>Wedding &amp; Events</h3><p>Life ke khaas moments ko cinematic films mein preserve karna.</p><span class="scp">FROM &#8377;1999 / EVENT</span></div>
+    <div class="sc"><div class="scn">05</div><span class="sci">&#127912;</span><h3>Color Grading</h3><p>Raw footage ko cinematic Hollywood-style look dena.</p><span class="scp">FROM &#8377;299 / PROJECT</span></div>
+    <div class="sc"><div class="scn">06</div><span class="sci">&#10024;</span><h3>Motion Graphics</h3><p>Animated intros, outros jo aapke videos ko premium feel dete hain.</p><span class="scp">FROM &#8377;399 / PROJECT</span></div>
+  </div>
+</section>
+
+<section id="portfolio">
+  <div class="st">Portfolio</div>
+  <h2 class="sh">Recent Work</h2>
+  <p class="sd">Kuch recent projects &#8212; har ek ek alag challenge aur vision.</p>
+  <div class="pg">
+    <div class="pc"><div class="pb b1">&#127916;</div><div class="po"><div><h4>Fashion Brand Launch</h4><p>Cinematic product reveal video</p></div></div><span class="ptag">Brand</span></div>
+    <div class="pc"><div class="pb b2">&#128146;</div><div class="po"><div><h4>Wedding Highlight Film</h4><p>2 min emotional reel</p></div></div><span class="ptag">Wedding</span></div>
+    <div class="pc"><div class="pb b3">&#128241;</div><div class="po"><div><h4>YouTube Tech Series</h4><p>10-episode edit for 80K channel</p></div></div><span class="ptag">YouTube</span></div>
+    <div class="pc"><div class="pb b4">&#127919;</div><div class="po"><div><h4>Instagram Reels Pack</h4><p>15 reels for food brand</p></div></div><span class="ptag">Reels</span></div>
+  </div>
+</section>
+
+<section class="proc" id="process">
+  <div class="st">Process</div>
+  <h2 class="sh">Kaise Kaam Karta Hoon</h2>
+  <p class="sd">Simple, transparent aur fast &#8212; 4 steps mein aapka video ready.</p>
+  <div class="prgr">
+    <div class="prst"><div class="prd">01</div><h4>Baat Karo</h4><p>Project idea share karo &#8212; Gmail ya form se. Free consultation milega.</p></div>
+    <div class="prst"><div class="prd">02</div><h4>Footage Bhejo</h4><p>Google Drive ya WeTransfer se raw footage bhejo.</p></div>
+    <div class="prst"><div class="prd">03</div><h4>Review Karo</h4><p>48 ghante mein first draft milega. Feedback do, revisions karunga.</p></div>
+    <div class="prst"><div class="prd">04</div><h4>Final Delivery</h4><p>HD / 4K final video &#8212; publish ready format mein!</p></div>
+  </div>
+</section>
+
+<section id="testimonials">
+  <div class="st">Testimonials</div>
+  <h2 class="sh">Clients Ki Baatein</h2>
+  <p class="sd">Genuine feedback from real clients &#8212; jo kaam bolta hai.</p>
+  <div class="tg">
+    <div class="tc"><div class="ts">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p class="tt">"Nikhil ne meri brand video ekdam shandaar banaya! Exactly jo chahta tha, usse bhi behtar kiya."</p><div class="ta"><div class="tav av1">AK</div><div><div class="tn">Aditya Kumar</div><div class="tr">Founder, StyleHub India</div></div></div></div>
+    <div class="tc"><div class="ts">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p class="tt">"Wedding video dekh ke aankhein bhar aayi. Itna cinematic tha. 48 hours mein delivery bhi mili!"</p><div class="ta"><div class="tav av2">PR</div><div><div class="tn">Priya &amp; Rohan</div><div class="tr">Wedding Client, Jaipur</div></div></div></div>
+    <div class="tc"><div class="ts">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p class="tt">"YouTube ke liye 10 videos edit kiye &#8212; har ek professional tha. Views double ho gaye!"</p><div class="ta"><div class="tav av3">SM</div><div><div class="tn">Sanjay Mehta</div><div class="tr">Tech YouTuber &middot; 80K Subscribers</div></div></div></div>
+  </div>
+</section>
+
+<section class="ct" id="contact">
+  <div class="cw">
+    <div class="cl">
+      <div class="st">Contact</div>
+      <h2>Project Start Karte Hain?</h2>
+      <p>Koi bhi project ho &#8212; chota ya bada &#8212; main sunne ke liye ready hoon. Free consultation ke liye message karo.</p>
+      <div class="ci"><div class="ck">&#128231;</div><div><b>Email</b><p>nikhilyad8544@gmail.com</p></div></div>
+      <div class="ci"><div class="ck">&#9200;</div><div><b>Response Time</b><p>Within 24 hours</p></div></div>
+      <div class="ci"><div class="ck">&#127759;</div><div><b>Working With</b><p>Clients Worldwide &middot; India based</p></div></div>
+    </div>
+    <div>
+      <div class="cf">
+        <div class="fr">
+          <div class="fg"><label>Aapka Naam *</label><input type="text" id="fn" placeholder="Full Name"/></div>
+          <div class="fg"><label>Email *</label><input type="email" id="fe" placeholder="you@email.com"/></div>
+        </div>
+        <div class="fg"><label>Project Type *</label>
+          <select id="ft"><option value="">Select karo...</option><option>Reels / Short Videos</option><option>YouTube Long-form</option><option>Brand / Corporate Video</option><option>Wedding / Events</option><option>Color Grading</option><option>Motion Graphics</option><option>Other</option></select>
+        </div>
+        <div class="fg"><label>Budget Range</label>
+          <select id="fb"><option value="">Budget</option><option>Under &#8377;500</option><option>&#8377;500&#8211;&#8377;1,000</option><option>&#8377;1,000&#8211;&#8377;2,000</option><option>&#8377;2,000&#8211;&#8377;5,000</option><option>&#8377;5,000+</option></select>
+        </div>
+        <div class="fg"><label>Project Details *</label><textarea id="fm" placeholder="Apna project describe karo..."></textarea></div>
+        <button class="fs" onclick="subForm()">Send Message &rarr;</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>&copy; 2025 Nikhil &mdash; Freelance Video Editor &middot; nikhilyad8544@gmail.com</p>
+  <button class="adbtn" onclick="openPw()">&#9881; Admin Panel</button>
+</footer>
+
+<div class="nb" id="nb"></div>
+
+<!-- PASSWORD MODAL -->
+<div class="ov" id="pwOv">
+  <div class="pwb">
+    <h3>Admin Access</h3>
+    <p>Password enter karo to view all client messages.</p>
+    <div class="fg">
+      <label>Password</label>
+      <div class="pwr">
+        <input type="password" id="pwIn" placeholder="Enter password..." onkeydown="if(event.key==='Enter')chkPw()"/>
+        <button class="pwe" onclick="togEye()" type="button">&#128065;</button>
+      </div>
+      <div class="pwerr" id="pwerr">&#10060; Wrong password. Try again.</div>
+    </div>
+    <button class="pwgo" onclick="chkPw()">Open Admin Panel</button>
+    <span class="pwcan" onclick="clPw()">Cancel</span>
+  </div>
+</div>
+
+<!-- ADMIN PANEL -->
+<div class="ov" id="adOv">
+  <div class="ab">
+    <div class="ah">
+      <div><h3>&#128229; Client Messages</h3><small id="adSub">Nikhil's Admin Panel</small></div>
+      <button class="acl" onclick="clAd()">&#10005;</button>
+    </div>
+    <div class="atabs">
+      <button class="atab active" onclick="showTab('msgs',this)">&#128229; Messages</button>
+      <button class="atab" onclick="showTab('settings',this)">&#9881; Settings</button>
+    </div>
+
+    <!-- MSGS TAB -->
+    <div id="tab-msgs">
+      <div class="asts">
+        <div class="ast"><div class="astn" id="stT">0</div><div class="astl">Total</div></div>
+        <div class="ast"><div class="astn" id="stN">0</div><div class="astl">Unread</div></div>
+        <div class="ast"><div class="astn" id="stTd">0</div><div class="astl">Today</div></div>
+      </div>
+      <div class="abody">
+        <h4>All Client Inquiries</h4>
+        <div id="msgList"></div>
+      </div>
+    </div>
+
+    <!-- SETTINGS TAB -->
+    <div id="tab-settings" style="display:none">
+      <div class="cpsec">
+        <h4>&#128274; Change Admin Password</h4>
+        <div class="cpform">
+          <div class="fg"><label>Current Password</label><input type="password" id="cpOld" placeholder="Current password"/></div>
+          <div class="fg"><label>New Password</label><input type="password" id="cpNew" placeholder="New password (min 6 chars)"/></div>
+          <div class="fg"><label>Confirm New Password</label><input type="password" id="cpCon" placeholder="Repeat new password"/></div>
+          <button class="cpbtn" onclick="chgPass()">Update Password</button>
+          <div class="cpsuc" id="cpSuc">&#10003; Password successfully changed!</div>
+          <div class="cperr2" id="cpErr"></div>
+        </div>
+      </div>
+      <div class="cpsec" style="border-top:1px solid var(--border);margin-top:10px">
+        <h4>&#128465; Clear All Messages</h4>
+        <p style="font-size:.78rem;color:var(--gray);margin-bottom:12px;font-family:Arial,sans-serif">Sab messages permanently delete kar do. Yeh action undo nahi ho sakta.</p>
+        <button class="bdel" onclick="clearAll()" style="padding:8px 16px">Delete All Messages</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+var PASS_KEY='nk_pass';
+function getPass(){return localStorage.getItem(PASS_KEY)||'nikhil@admin123'}
+function getM(){try{return JSON.parse(localStorage.getItem('nk_msgs')||'[]')}catch(e){return[]}}
+function saveM(a){localStorage.setItem('nk_msgs',JSON.stringify(a))}
+
+function tNav(){document.getElementById('nl').classList.toggle('open')}
+function cNav(){document.getElementById('nl').classList.remove('open')}
+
+function subForm(){
+  var n=document.getElementById('fn').value.trim();
+  var e=document.getElementById('fe').value.trim();
+  var t=document.getElementById('ft').value;
+  var b=document.getElementById('fb').value;
+  var m=document.getElementById('fm').value.trim();
+  if(!n||!e||!t||!m){toast('Please fill all required fields!');return}
+  if(!/\S+@\S+\.\S+/.test(e)){toast('Valid email enter karo!');return}
+  var msgs=getM();
+  msgs.unshift({id:Date.now(),name:n,email:e,type:t,budget:b,msg:m,
+    time:new Date().toLocaleString('en-IN'),date:new Date().toDateString(),read:false});
+  saveM(msgs);
+  document.getElementById('fn').value='';document.getElementById('fe').value='';
+  document.getElementById('ft').value='';document.getElementById('fb').value='';document.getElementById('fm').value='';
+  updBadge();
+  toast('Message bhej diya! Main 24 hours mein reply karunga. ');
+}
+
+function updBadge(){
+  var u=getM().filter(function(m){return!m.read}).length;
+  var b=document.getElementById('nb');
+  if(u>0){b.textContent=u>9?'9+':u;b.classList.add('show')}else{b.classList.remove('show')}
+}
+
+function openPw(){
+  document.getElementById('pwOv').classList.add('open');
+  document.getElementById('pwIn').value='';
+  document.getElementById('pwerr').style.display='none';
+  setTimeout(function(){document.getElementById('pwIn').focus()},100);
+}
+function clPw(){document.getElementById('pwOv').classList.remove('open')}
+function togEye(){var i=document.getElementById('pwIn');i.type=i.type==='password'?'text':'password'}
+function chkPw(){
+  if(document.getElementById('pwIn').value===getPass()){clPw();openAd()}
+  else{document.getElementById('pwerr').style.display='block';document.getElementById('pwIn').value='';document.getElementById('pwIn').focus()}
+}
+
+function showTab(t,btn){
+  document.getElementById('tab-msgs').style.display=t==='msgs'?'block':'none';
+  document.getElementById('tab-settings').style.display=t==='settings'?'block':'none';
+  document.querySelectorAll('.atab').forEach(function(b){b.classList.remove('active')});
+  btn.classList.add('active');
+  document.getElementById('cpSuc').style.display='none';
+  document.getElementById('cpErr').style.display='none';
+}
+
+function openAd(){
+  var msgs=getM();
+  var unread=msgs.filter(function(m){return!m.read}).length;
+  msgs.forEach(function(m){m.read=true});saveM(msgs);updBadge();
+  var today=new Date().toDateString();
+  document.getElementById('stT').textContent=msgs.length;
+  document.getElementById('stN').textContent=unread;
+  document.getElementById('stTd').textContent=msgs.filter(function(m){return m.date===today}).length;
+  document.getElementById('adSub').textContent='Opened: '+new Date().toLocaleString('en-IN');
+  renderMsgs(msgs);
+  document.getElementById('adOv').classList.add('open');
+  showTab('msgs',document.querySelector('.atab'));
+}
+
+function renderMsgs(msgs){
+  var list=document.getElementById('msgList');
+  if(!msgs.length){
+    list.innerHTML='<div class="empty"><span>&#128219;</span>Abhi koi message nahi aaya.<br/>Jab clients form fill karenge, yahan dikhega.</div>';return;
+  }
+  list.innerHTML=msgs.map(function(m){
+    return '<div class="mc"><div class="mh" onclick="this.nextElementSibling.classList.toggle(\'open\')">'+
+      '<span class="mn">'+esc(m.name)+'</span>'+
+      '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">'+
+      '<span class="mbadge">'+esc(m.type)+'</span>'+
+      '<span class="mt">'+m.time+'</span></div></div>'+
+      '<div class="mb">'+
+      '<div class="mr"><strong>Email</strong><span>'+esc(m.email)+'</span></div>'+
+      (m.budget?'<div class="mr"><strong>Budget</strong><span>'+esc(m.budget)+'</span></div>':'')+
+      '<div class="mr"><strong>Message</strong><span>'+esc(m.msg)+'</span></div>'+
+      '<div class="macts">'+
+      '<a class="brep" href="mailto:'+esc(m.email)+'?subject=Re: '+encodeURIComponent(m.type)+'" target="_blank">Reply via Gmail</a>'+
+      '<button class="bdel" onclick="delM('+m.id+')">Delete</button>'+
+      '</div></div></div>';
+  }).join('');
+}
+
+function delM(id){
+  if(!confirm('Is message ko delete karna chahte ho?'))return;
+  var msgs=getM().filter(function(m){return m.id!==id});
+  saveM(msgs);
+  document.getElementById('stT').textContent=msgs.length;
+  document.getElementById('stTd').textContent=msgs.filter(function(m){return m.date===new Date().toDateString()}).length;
+  renderMsgs(msgs);
+}
+
+function clearAll(){
+  if(!confirm('Sab messages delete karna chahte ho? Yeh undo nahi ho sakta!'))return;
+  saveM([]);updBadge();
+  document.getElementById('stT').textContent='0';
+  document.getElementById('stN').textContent='0';
+  document.getElementById('stTd').textContent='0';
+  renderMsgs([]);
+  toast('Sab messages delete ho gaye.');
+}
+
+function chgPass(){
+  var old=document.getElementById('cpOld').value;
+  var nw=document.getElementById('cpNew').value;
+  var cn=document.getElementById('cpCon').value;
+  var err=document.getElementById('cpErr');
+  var suc=document.getElementById('cpSuc');
+  err.style.display='none';suc.style.display='none';
+  if(old!==getPass()){err.textContent='Current password galat hai!';err.style.display='block';return}
+  if(nw.length<6){err.textContent='New password kam se kam 6 characters ka hona chahiye!';err.style.display='block';return}
+  if(nw!==cn){err.textContent='New passwords match nahi kar raha!';err.style.display='block';return}
+  localStorage.setItem(PASS_KEY,nw);
+  document.getElementById('cpOld').value='';
+  document.getElementById('cpNew').value='';
+  document.getElementById('cpCon').value='';
+  suc.style.display='block';
+}
+
+function clAd(){document.getElementById('adOv').classList.remove('open')}
+function toast(msg){var t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(function(){t.classList.remove('show')},3500)}
+function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+
+document.getElementById('pwOv').addEventListener('click',function(e){if(e.target===this)clPw()});
+document.getElementById('adOv').addEventListener('click',function(e){if(e.target===this)clAd()});
+updBadge();
+</script>
+</body>
+</html>
